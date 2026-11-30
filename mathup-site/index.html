@@ -651,6 +651,72 @@ details[open]{background:linear-gradient(270deg,rgba(124,108,255,.07),transparen
 
 @media (prefers-reduced-motion:reduce){.stars{display:none}.sec:not(.tight)::before{transform:translateX(-50%)}}
 
+/* ===================== FX LAYER 3: signature moments ===================== */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* intro curtain: once per visit */
+.curtain{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:#06061A;pointer-events:none;clip-path:inset(0 0 0 0);transition:clip-path 1s cubic-bezier(.76,0,.24,1)}
+.curtain.out{clip-path:inset(0 0 100% 0)}
+.curtain .ci{display:flex;flex-direction:column;align-items:center;gap:18px;transition:opacity .45s,transform 1s cubic-bezier(.76,0,.24,1)}
+.curtain.out .ci{opacity:0;transform:translateY(-40px)}
+.curtain img{width:64px;height:64px;border-radius:16px;animation:cpop .8s cubic-bezier(.34,1.56,.64,1) both;box-shadow:0 0 60px rgba(124,108,255,.6)}
+.curtain .cl{width:180px;height:2px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.curtain .cl i{display:block;height:100%;width:100%;background:linear-gradient(270deg,#8E7DFF,#5CC8FF,#FFC94D);transform-origin:right;animation:cbar .75s cubic-bezier(.65,0,.35,1) .1s both}
+.curtain b{font-size:22px;font-weight:800;letter-spacing:.02em;direction:ltr;animation:rise .7s var(--ease) .15s both}
+@keyframes cpop{from{transform:scale(.4) rotate(-18deg);opacity:0}}
+@keyframes cbar{from{transform:scaleX(0)}}
+
+/* hero: living math curve with a sliding tangent line */
+.curve{position:absolute;left:0;right:0;top:0;height:100%;width:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.6s var(--ease) .9s;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ld .curve{opacity:1}
+
+/* cursor: trailing ring (desktop only) */
+.cur{position:fixed;left:0;top:0;z-index:300;pointer-events:none;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid rgba(201,193,255,.55);transform:translate3d(var(--x,-100px),var(--y,-100px),0) scale(var(--s,1));transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s,border-color .35s,opacity .3s;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;opacity:0;backdrop-filter:blur(0)}
+.cur.on{opacity:1}
+.cur.hov{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(124,108,255,.14);border-color:rgba(169,159,255,.8)}
+.cur.vid{width:92px;height:92px;margin:-46px 0 0 -46px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);backdrop-filter:blur(8px)}
+.cur span{opacity:0;transition:opacity .25s}
+.cur.vid span{opacity:1}
+.cur.down{--s:.85}
+.dot{position:fixed;left:0;top:0;z-index:301;pointer-events:none;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#C9C1FF;box-shadow:0 0 12px #A99FFF;transform:translate3d(var(--x,-100px),var(--y,-100px),0);opacity:0;transition:opacity .3s}
+.dot.on{opacity:1}
+
+/* decoding labels */
+.eye .sc{color:#C9C1FF;opacity:.75}
+
+/* engine: scroll-scrubbed storytelling */
+.ebul>div{transition:opacity .5s var(--ease),filter .5s var(--ease)}
+.ebul.scrub>div.in:not(.lit){opacity:.32;filter:saturate(.3)}
+.ebul.scrub>div.lit i{background:rgba(92,200,255,.25);box-shadow:0 0 0 6px rgba(92,200,255,.08),0 0 30px rgba(92,200,255,.55);color:#fff}
+.ebul>div.lit h3{background:linear-gradient(90deg,#fff,#C9C1FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.engine{position:relative}
+.engine .rail{position:absolute;top:-22px;inset-inline:0;height:2px;border-radius:2px;background:rgba(255,255,255,.06);overflow:hidden}
+.engine .rail i{display:block;height:100%;background:linear-gradient(270deg,#8E7DFF,#5CC8FF);box-shadow:0 0 14px rgba(92,200,255,.8);transform-origin:right;transform:scaleX(var(--ep,0))}
+
+/* curtain wipe for the promo video and wall */
+#mentor-video .vframe.rv{clip-path:inset(0 0 100% 0 round 26px);opacity:1;transform:none;transition:clip-path 1.4s cubic-bezier(.76,0,.24,1)}
+#mentor-video .vframe.rv.in{clip-path:inset(0 0 0 0 round 26px)}
+.wall-in{transform:perspective(1300px) rotateX(14deg) rotate(-7deg) skewX(var(--sk,0deg)) scale(1.1);transition:transform .5s var(--ease)}
+
+/* insight cards: 3D tilt with glare */
+.ins article.rv.in,.ins article.rv.in:hover{transform:perspective(900px) translateY(var(--lift,0px)) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))}
+.ins article.rv.in:hover{--lift:-8px}
+.ins article .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(var(--ga,120deg),rgba(255,255,255,.12),transparent 45%);opacity:0;transition:opacity .4s;mix-blend-mode:overlay}
+.ins article:hover .glare{opacity:1}
+
+/* headings drift slightly with scroll depth */
+.h2.rv{transform:translateY(var(--hy,0px))}
+
+/* big CTA: letters wave on hover */
+.btn.pri .wv{display:inline-block;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.btn.pri:hover .wv{transform:translateY(-3px)}
+
+@media (hover:none),(pointer:coarse){.cur,.dot{display:none}}
+@media (prefers-reduced-motion:reduce){.h2.rv{transform:none}.curtain,.curve,.cur,.dot{display:none!important}#mentor-video .vframe.rv{clip-path:none}.h2{transform:none}.ebul.scrub>div.in:not(.lit){opacity:1;filter:none}}
+
 </style>
 </head>
 <body>
@@ -877,7 +943,7 @@ details[open]{background:linear-gradient(270deg,rgba(124,108,255,.07),transparen
 <!-- assistant -->
 <div class="ast-tip" id="astTip" role="status"><b>שאלה על MathUp?</b> אני כאן לעזור לכם לבחור 👋</div>
 <button class="ast-btn" id="astBtn" type="button" aria-haspopup="dialog" aria-controls="ast" aria-expanded="false"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="t">היועץ של MathUp<small>עונה עכשיו</small></span></button>
-<section class="ast" id="ast" role="dialog" aria-modal="false" aria-label="היועץ של MathUp">
+<section class="ast" id="ast" data-lenis-prevent role="dialog" aria-modal="false" aria-label="היועץ של MathUp">
   <header>
     <span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
     <span><b>היועץ של MathUp</b><small><i></i>זמין עכשיו · עונה תוך שניות</small></span>
@@ -939,8 +1005,9 @@ const vid = $('#vid'), vplay = $('#vplay');
 const startVid = (at) => { if (at != null) { try { vid.currentTime = at; } catch (e) {} } vid.play().catch(() => {}); };
 vplay.addEventListener('click', () => startVid());
 vid.addEventListener('play', () => { vplay.classList.add('off'); vid.controls = true; });
-const seekTo = id => { const c = CH.items.find(x => x.id === id); if (!c) return; $('#vwrap').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); startVid(c.t); };
-$('#watch').addEventListener('click', () => { $('#vwrap').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); startVid(0); });
+const toView = el => { if (window.__lenis) window.__lenis.scrollTo(el, {offset: -Math.max(80, (innerHeight - el.offsetHeight) / 2), duration: 1.4}); else el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); };
+const seekTo = id => { const c = CH.items.find(x => x.id === id); if (!c) return; toView($('#vwrap')); startVid(c.t); };
+$('#watch').addEventListener('click', () => { toView($('#vwrap')); startVid(0); });
 const chEl = $('#chapters');
 CH.items.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = c.id; b.innerHTML = `${esc(c.label)} <span class="num">${mmss(c.t)}</span>`; b.addEventListener('click', () => startVid(c.t)); chEl.appendChild(b); });
 vid.addEventListener('timeupdate', () => { const t = vid.currentTime; let cur = null; CH.items.forEach(c => { if (t >= c.t - .2) cur = c.id; }); $$('#chapters button').forEach(b => b.classList.toggle('on', b.dataset.id === cur)); });
@@ -1273,6 +1340,166 @@ $$('.way').forEach(el => {
 $$('.btn.pri, .btn.sec').forEach(b => {
   b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--bx', ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + 'px'); b.style.setProperty('--by', ((e.clientY - r.top - r.height / 2) * .28).toFixed(1) + 'px'); });
   b.addEventListener('pointerleave', () => { b.style.setProperty('--bx', '0px'); b.style.setProperty('--by', '0px'); });
+});
+})();
+
+(function(){var e=`1.3.29`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.5&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e)),p=/* @__PURE__ */ new WeakMap;var m=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_isAdopted=!1;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return p.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:m=.1,infinite:h=!1,orientation:g=`vertical`,gestureOrientation:_=g===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,g===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:m,infinite:h,gestureOrientation:_,orientation:g,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),p.set(this.rootElement,this),this.options.autoRaf&&(this._rafId=requestAnimationFrame(this.raf))}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),p.get(this.rootElement)===this&&p.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.reset()};onPointerDown=e=>{e.button===1&&this.reset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.reset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0,c=this.options.allowNestedScroll===`smooth`;if(o||s&&!c)return;let l=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(this._isAdopted&&l!==(this.isHorizontal?`horizontal`:`vertical`))return;let u=r.composedPath();u=u.slice(0,u.indexOf(this.rootElement));let d=this.options.prevent,f=e=>typeof d==`function`&&d?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||l===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||l===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`),p=u.find(e=>e instanceof HTMLElement&&(f(e)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n})));if(p){c&&(a&&this.options.smoothWheel||i&&this.options.syncTouch)&&!u.slice(u.indexOf(p)).some(e=>e instanceof HTMLElement&&f(e))&&this.isNestedAdoptable(p)&&this.adoptNestedScroller(p,e);return}if(s)return;if(this.isStopped||this.isLocked){r.cancelable&&r.preventDefault();return}if(!(this.options.syncTouch&&i||this.options.smoothWheel&&a)){this.isScrolling=`native`,this.animate.stop(),this.settleNativeScrollLater(),r.lenisStopPropagation=!0;return}let m=n;this.options.gestureOrientation===`both`?m=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(m=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._isAdopted?m:n)>0||this.animatedScroll===this.limit&&(this._isAdopted?m:n)<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let h=i&&this.options.syncTouch,g=i&&r.type===`touchend`;g&&(m=Math.sign(m)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+m,{programmatic:!1,...h?{lerp:g?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}reset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.reset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.reset(),this.isStopped=!0,this.emit())}raf=e=>{let t=e-(this.time||e);if(this.time=e,this.animate.advance(t*.001),this.nestedInstances.size>0){for(let t of this.nestedInstances)t.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=requestAnimationFrame(this.raf))};scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this.isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);m===this.targetScroll?(l?.(this),u?.(this)):(this.userData=p??{},r?(this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.reset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.reset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}})))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(p.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._isAdopted=!0,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=m,globalThis.Lenis.prototype=m.prototype})();
+
+
+/* ===================== FX LAYER 3: signature moments ===================== */
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* intro curtain, once per visit */
+(() => {
+  let seen = false; try { seen = sessionStorage.getItem('mu_intro') === '1'; sessionStorage.setItem('mu_intro', '1'); } catch (e) {}
+  if (seen) return;
+  const logo = $('.logo img');
+  const c = document.createElement('div'); c.className = 'curtain'; c.setAttribute('aria-hidden', 'true');
+  c.innerHTML = `<div class="ci">${logo ? `<img src="${logo.getAttribute('src')}" alt="">` : ''}<b>MathUp</b><div class="cl"><i></i></div></div>`;
+  document.body.appendChild(c);
+  setTimeout(() => c.classList.add('out'), 950);
+  setTimeout(() => c.remove(), 2100);
+})();
+
+/* smooth inertial scroll (desktop) */
+let lenis = null;
+if (fine && window.Lenis) {
+  lenis = new Lenis({lerp: .085, wheelMultiplier: .95, anchors: {offset: -84}, autoRaf: false});
+  window.__lenis = lenis;
+  const loop = t => { lenis.raf(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+}
+
+/* hero: a function curve, its derivative point, and a tangent line that slides along it */
+const hero = $('.hero');
+if (hero) {
+  const cv = document.createElement('canvas'); cv.className = 'curve'; cv.setAttribute('aria-hidden', 'true'); hero.prepend(cv);
+  const ctx = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
+  let W = 0, H = 0, vis = true, mx = null, px = .25, t0 = performance.now();
+  const size = () => { W = hero.clientWidth; H = hero.clientHeight; cv.style.height = H + 'px'; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  new IntersectionObserver(es => vis = es[0].isIntersecting).observe(hero);
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width; });
+  hero.addEventListener('pointerleave', () => mx = null);
+  const f = (u, T) => { const x = u * 6.2; return Math.sin(x + T * .35) * .55 + Math.sin(x * 2.1 - T * .22) * .22 + Math.sin(x * .45 + T * .15) * .35; };
+  const BASE = () => { const v = document.getElementById('vwrap'), n = hero.querySelector('.note'); if (v && n) { const hr = hero.getBoundingClientRect(); return ((n.getBoundingClientRect().bottom + v.getBoundingClientRect().top) / 2 - hr.top); } return H * .82; };
+  let base = H * .82; setInterval(() => base = BASE(), 500);
+  const Y = (u, T) => base + 10 - f(u, T) * 30;
+  const draw = now => {
+    requestAnimationFrame(draw);
+    if (!vis || document.hidden) return;
+    const T = (now - t0) / 1000, prog = clamp((T - .9) / 2.2, 0, 1), ease = 1 - Math.pow(1 - prog, 3);
+    ctx.clearRect(0, 0, W, H);
+    // faint axes
+    ctx.strokeStyle = 'rgba(169,159,255,.07)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, base + 10); ctx.lineTo(W, base + 10); ctx.stroke();
+    // curve
+    const N = 160, end = Math.floor(N * ease);
+    const g = ctx.createLinearGradient(0, 0, W, 0);
+    g.addColorStop(0, 'rgba(92,200,255,0)'); g.addColorStop(.18, 'rgba(92,200,255,.55)'); g.addColorStop(.55, 'rgba(142,125,255,.75)'); g.addColorStop(.85, 'rgba(255,201,77,.45)'); g.addColorStop(1, 'rgba(255,201,77,0)');
+    for (const [w, a] of [[7, .1], [2, 1]]) {
+      ctx.beginPath();
+      for (let i = 0; i <= end; i++) { const u = 1 - i / N, x = u * W, y = Y(u, T); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.strokeStyle = g; ctx.globalAlpha = a; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    if (prog < 1) return;
+    // tangent point: follows the pointer, otherwise drifts back and forth
+    const target = mx != null ? 1 - mx : .5 + Math.sin(T * .28) * .33;
+    px = lerp(px, target, .05);
+    const u = px, x = u * W, y = Y(u, T), e = .002, slope = (Y(u + e, T) - Y(u - e, T)) / (2 * e * W);
+    const len = Math.min(220, W * .16), dx = len / Math.sqrt(1 + slope * slope), dy = slope * dx;
+    const tg = ctx.createLinearGradient(x - dx, y - dy, x + dx, y + dy);
+    tg.addColorStop(0, 'rgba(255,201,77,0)'); tg.addColorStop(.5, 'rgba(255,201,77,.85)'); tg.addColorStop(1, 'rgba(255,201,77,0)');
+    ctx.beginPath(); ctx.moveTo(x - dx, y - dy); ctx.lineTo(x + dx, y + dy); ctx.strokeStyle = tg; ctx.lineWidth = 1.5; ctx.stroke();
+    const pulse = 1 + Math.sin(T * 3) * .25;
+    ctx.beginPath(); ctx.arc(x, y, 14 * pulse, 0, 6.283); ctx.fillStyle = 'rgba(255,201,77,.12)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, 4.5, 0, 6.283); ctx.fillStyle = '#FFE3A0'; ctx.shadowColor = '#FFC94D'; ctx.shadowBlur = 18; ctx.fill(); ctx.shadowBlur = 0;
+    ctx.font = 'italic 15px "Times New Roman",serif'; ctx.fillStyle = 'rgba(255,227,160,.75)'; ctx.textAlign = 'center';
+    ctx.fillText("f′(x) = " + (-slope).toFixed(2), x, y - 24);
+  };
+  requestAnimationFrame(draw);
+}
+
+/* decoding labels: math symbols resolve into the words */
+(() => {
+  const SYM = '∫∑πθ√∞Δλφ±≈∂∇×÷';
+  const decode = el => {
+    const txt = el.textContent, chars = [...txt]; let frame = 0; const total = 22;
+    el.setAttribute('aria-label', txt);
+    const tick = () => {
+      frame++;
+      const done = Math.floor((frame / total) * chars.length);
+      el.innerHTML = chars.map((ch, i) => i < done || ch === ' ' ? ch.replace(/[<&]/g, '') : `<span class="sc" aria-hidden="true">${SYM[(i + frame) % SYM.length]}</span>`).join('');
+      if (frame < total) setTimeout(tick, 38); else el.textContent = txt;
+    };
+    tick();
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); setTimeout(() => decode(e.target), 250); } }), {threshold: .6});
+  $$('.eye').forEach(el => io.observe(el));
+})();
+
+/* engine: steps light up as you scroll through them */
+const ebul = $('.ebul'), engine = $('.engine');
+if (ebul && engine) {
+  ebul.classList.add('scrub');
+  const rail = document.createElement('div'); rail.className = 'rail'; rail.setAttribute('aria-hidden', 'true'); rail.innerHTML = '<i></i>'; engine.prepend(rail);
+}
+const items = ebul ? [...ebul.children] : [];
+const heads = $$('.h2.rv');
+const wallIn = $('.wall-in');
+let lastY = scrollY, skew = 0;
+const onFrame = () => {
+  requestAnimationFrame(onFrame);
+  const vh = innerHeight;
+  if (ebul) {
+    const r = ebul.getBoundingClientRect();
+    const p = clamp((vh * .78 - r.top) / (r.height + vh * .25), 0, 1);
+    engine.style.setProperty('--ep', p.toFixed(3));
+    const n = Math.ceil(p * items.length + .001);
+    items.forEach((it, i) => it.classList.toggle('lit', i < n));
+  }
+  heads.forEach(h => { const r = h.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return; const c = (r.top + r.height / 2 - vh / 2) / vh; h.style.setProperty('--hy', (c * 22).toFixed(1) + 'px'); });
+  const y = scrollY, v = lenis ? lenis.velocity : (y - lastY); lastY = y;
+  skew = lerp(skew, clamp(v * .12, -6, 6), .12);
+  if (wallIn) wallIn.style.setProperty('--sk', skew.toFixed(2) + 'deg');
+};
+requestAnimationFrame(onFrame);
+
+if (!fine) return;
+
+/* cursor ring + dot */
+const ring = document.createElement('div'); ring.className = 'cur'; ring.setAttribute('aria-hidden', 'true'); ring.innerHTML = '<span>צפייה</span>';
+const dot = document.createElement('div'); dot.className = 'dot'; dot.setAttribute('aria-hidden', 'true');
+document.body.append(ring, dot);
+let tx = -100, ty = -100, rx = -100, ry = -100;
+addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; ring.classList.add('on'); dot.classList.add('on'); dot.style.setProperty('--x', tx + 'px'); dot.style.setProperty('--y', ty + 'px'); }, {passive: true});
+document.addEventListener('pointerleave', () => { ring.classList.remove('on'); dot.classList.remove('on'); });
+addEventListener('pointerdown', () => ring.classList.add('down')); addEventListener('pointerup', () => ring.classList.remove('down'));
+const follow = () => { rx = lerp(rx, tx, .18); ry = lerp(ry, ty, .18); ring.style.setProperty('--x', rx.toFixed(1) + 'px'); ring.style.setProperty('--y', ry.toFixed(1) + 'px'); requestAnimationFrame(follow); };
+requestAnimationFrame(follow);
+document.addEventListener('pointerover', e => {
+  const t = e.target;
+  const vid = t.closest && t.closest('.vplay:not(.off)');
+  const hov = t.closest && t.closest('a,button,summary,label,input,select,[role=tab]');
+  const inAst = t.closest && t.closest('.ast,.ast-btn');
+  ring.classList.toggle('vid', !!vid);
+  ring.classList.toggle('hov', !!hov && !vid);
+  ring.style.opacity = inAst ? '0' : ''; dot.style.opacity = inAst ? '0' : '';
+});
+
+/* insight cards: tilt with glare */
+$$('.ins article').forEach(el => {
+  const gl = document.createElement('i'); gl.className = 'glare'; gl.setAttribute('aria-hidden', 'true'); el.appendChild(gl);
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    el.style.setProperty('--ty', (x * 10).toFixed(2) + 'deg'); el.style.setProperty('--tx', (y * -8).toFixed(2) + 'deg');
+    el.style.setProperty('--ga', (Math.atan2(y, x) * 180 / Math.PI + 90).toFixed(0) + 'deg');
+  });
+  el.addEventListener('pointerleave', () => { el.style.setProperty('--ty', '0deg'); el.style.setProperty('--tx', '0deg'); });
 });
 })();
 
