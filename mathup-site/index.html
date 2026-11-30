@@ -114,8 +114,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .turn{margin-top:56px;text-align:center;font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.35;text-wrap:balance}
 
 /* engine */
-.engine{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center;margin-top:60px}
-.ebul{display:grid;gap:26px}
+.engine{margin-top:56px}
+.ebul{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
 .ebul div{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
 .ebul i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(92,200,255,.1);border:1px solid rgba(92,200,255,.25);color:var(--cy);font-style:normal;font-weight:800}
 .ebul h3{font-size:19px;font-weight:700}
@@ -158,7 +158,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .xl button[aria-selected=true]{background:rgba(124,108,255,.1);border-color:rgba(124,108,255,.35);color:var(--t1);font-weight:700}
 .xl button i{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.05);font-style:normal;font-size:16px}
 .xl button[aria-selected=true] i{background:var(--grad)}
-.xpane{border-radius:26px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));padding:36px;min-height:520px;display:grid;grid-template-rows:auto 1fr auto;gap:26px}
+.xpane{border-radius:26px;border:1px solid var(--line2);background:radial-gradient(500px 220px at 90% 0%,rgba(124,108,255,.16),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));padding:40px;min-height:330px;display:grid;grid-template-rows:1fr auto;gap:26px}
+.xpane .big{font-size:54px;line-height:1;margin-bottom:18px}
 .xpane h3{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.01em;line-height:1.2}
 .xpane .d{margin-top:10px;color:var(--t2);font-size:17px;max-width:56ch}
 .xpane ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -382,6 +383,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   .rv{opacity:1;transform:none}
 }
 
+/* diagonal screen wall */
+.wall{position:relative;padding:80px 0 30px;overflow:hidden}
+.wall-in{transform:rotate(-7deg) scale(1.08);display:grid;gap:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.wrow{display:flex;gap:18px;width:max-content;animation:wallL 60s linear infinite}
+.wrow[data-dir="-1"]{animation-name:wallR;animation-duration:70s}
+.wrow img{height:170px;width:auto;border-radius:14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12);opacity:.92}
+@keyframes wallL{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@keyframes wallR{from{transform:translateX(50%)}to{transform:translateX(0)}}
+.wall:hover .wrow{animation-play-state:paused}
+.wall-cap{position:relative;display:flex;gap:14px;justify-content:center;align-items:center;margin-top:34px;font-size:14px;color:var(--t3)}
+.wall-cap a{color:var(--cy);font-weight:600}
+@media (max-width:980px){.ebul{grid-template-columns:1fr}}
+@media (max-width:620px){.wrow img{height:120px}.wall{padding:24px 0 20px}.xpane .big{font-size:42px}}
+
 </style>
 </head>
 <body>
@@ -465,12 +480,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <div class="rv"><i>3</i><span><h3>תוכנית אישית עד הבגרות</h3><p>ההתקדמות מתעדכנת כל יום, כך שתמיד ברור מה התלמיד יודע ומה עוד חסר.</p></span></div>
         <div class="rv"><i>4</i><span><h3>מפת טעויות למורה</h3><p>המורה רואה את התמונה המלאה, ומכין כל שיעור סביב מה שבאמת חסר.</p></span></div>
       </div>
-      <div class="dia rv" id="dia">
-        <div class="hd"><span id="diaCap">התוכנית של היום, עד תאריך הבחינה</span><span class="live">מתוך האפליקציה</span></div>
-        <figure class="shot on"><img src="img/app/plan.webp" alt="מסך 'התוכנית שלי': משימות היום עד הבחינה" loading="lazy" width="660" height="520"></figure>
-        
-      </div>
-    </div>
+          </div>
   </div>
 </section>
 
@@ -484,6 +494,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <div class="xpane rv" role="tabpanel" id="xpane" aria-live="polite"></div>
     </div>
   </div>
+</section>
+
+<!-- WALL -->
+<section class="wall" aria-label="מסכים מתוך האפליקציה">
+  <div class="wall-in" aria-hidden="true">
+    <div class="wrow" data-dir="1"><img src="img/wall/w1.webp" alt="" loading="lazy" height="300"><img src="img/wall/w4.webp" alt="" loading="lazy" height="300"><img src="img/wall/w7.webp" alt="" loading="lazy" height="300"><img src="img/wall/w2.webp" alt="" loading="lazy" height="300"><img src="img/wall/w9.webp" alt="" loading="lazy" height="300"><img src="img/wall/w11.webp" alt="" loading="lazy" height="300"><img src="img/wall/w1.webp" alt="" loading="lazy" height="300"><img src="img/wall/w4.webp" alt="" loading="lazy" height="300"><img src="img/wall/w7.webp" alt="" loading="lazy" height="300"><img src="img/wall/w2.webp" alt="" loading="lazy" height="300"><img src="img/wall/w9.webp" alt="" loading="lazy" height="300"><img src="img/wall/w11.webp" alt="" loading="lazy" height="300"></div>
+    <div class="wrow" data-dir="-1"><img src="img/wall/w6.webp" alt="" loading="lazy" height="300"><img src="img/wall/w3.webp" alt="" loading="lazy" height="300"><img src="img/wall/w8.webp" alt="" loading="lazy" height="300"><img src="img/wall/w5.webp" alt="" loading="lazy" height="300"><img src="img/wall/w12.webp" alt="" loading="lazy" height="300"><img src="img/wall/w10.webp" alt="" loading="lazy" height="300"><img src="img/wall/w6.webp" alt="" loading="lazy" height="300"><img src="img/wall/w3.webp" alt="" loading="lazy" height="300"><img src="img/wall/w8.webp" alt="" loading="lazy" height="300"><img src="img/wall/w5.webp" alt="" loading="lazy" height="300"><img src="img/wall/w12.webp" alt="" loading="lazy" height="300"><img src="img/wall/w10.webp" alt="" loading="lazy" height="300"></div>
+  </div>
+  <div class="wall-cap"><span>מסכים אמיתיים מתוך MathUp</span><a href="https://mathup.co.il" target="_blank" rel="noopener">לבקר באפליקציה ↗</a></div>
 </section>
 
 <!-- WAYS -->
@@ -675,16 +694,6 @@ vp2.addEventListener('click', () => { v2.play().catch(() => {}); });
 v2.addEventListener('play', () => { vp2.classList.add('off'); v2.controls = true; vid.pause(); });
 vid.addEventListener('play', () => v2.pause());
 
-/* engine: real screens rotate */
-(() => {
-  const dia = $('#dia'), shots = $$('#dia .shot'), dots = $$('#dia .dots i'), cap = $('#diaCap');
-  const CAPS = ['התוכנית של היום, עד תאריך הבחינה'];
-  let i = 0, timer = null;
-  const show = n => { i = n; shots.forEach((s, k) => s.classList.toggle('on', k === n)); dots.forEach((d, k) => d.classList.toggle('on', k === n)); cap.textContent = CAPS[n]; };
-  if (reduce || shots.length < 2) return;
-  new IntersectionObserver(es => es.forEach(e => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(() => show((i + 1) % shots.length), 4200); }), {threshold: .4}).observe(dia);
-})();
-
 /* system explorer */
 const F = [
   {id: 'track', ic: '🗺️', t: 'מסלול למידה לפי השאלון', d: 'בוחרים 3, 4 או 5 יחידות וכיתה, ומקבלים את כל הנושאים של השאלון לפי סדר הלימוד. ההתקדמות נשמרת, ובראש המסך מחכות משימות היום.', tags: ['שאלונים 182 · 471 · 571 · 572', 'לפי סדר הלימוד', 'התקדמות לכל נושא'], img: 'units'},
@@ -712,7 +721,7 @@ const showF = (i, focus) => {
   fx = i; const f = F[i], c = CH.items.find(x => x.id === f.id);
   $$('#xl button').forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
   pane.setAttribute('aria-labelledby', 'xt-' + f.id);
-  pane.innerHTML = `<div><h3>${f.t}</h3><p class="d">${f.d}</p><ul>${f.tags.map(t => `<li>${t}</li>`).join('')}</ul></div><div class="stage"><img src="img/app/${f.img}.webp" alt="${f.t}: מסך מתוך האפליקציה" loading="lazy" width="900"></div><div class="foot">${c ? `<button class="jump" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>לראות את זה בסרטון · <span class="num">${mmss(c.t)}</span></button>` : '<span></span>'}<span class="pos num">${i + 1} / ${F.length}</span></div>`;
+  pane.innerHTML = `<div><div class="big" aria-hidden="true">${f.ic}</div><h3>${f.t}</h3><p class="d">${f.d}</p><ul>${f.tags.map(t => `<li>${t}</li>`).join('')}</ul></div><div class="foot">${c ? `<button class="jump" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>לראות את זה בסרטון · <span class="num">${mmss(c.t)}</span></button>` : '<span></span>'}<span class="pos num">${i + 1} / ${F.length}</span></div>`;
   pane.classList.remove('anim-in'); void pane.offsetWidth; pane.classList.add('anim-in');
   const j = pane.querySelector('.jump'); if (j) j.addEventListener('click', () => seekTo(f.id));
   if (focus) $$('#xl button')[i].focus();
