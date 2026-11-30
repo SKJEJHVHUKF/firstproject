@@ -559,6 +559,98 @@ input:focus,select:focus{background:rgba(124,108,255,.06)}
 html,body{overflow-x:clip}
 @media (max-width:620px){.vframe::before{inset:-30px 0}.hero::before{width:700px}}
 
+/* ===================== FX LAYER 2: depth, light, polish ===================== */
+.stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.75}
+@property --ax{syntax:'<percentage>';inherits:false;initial-value:90%}
+
+/* layered, soft shadows: real depth instead of flat cards */
+.ins article,.step,.xpane,.opt3,.chapters button{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 4px -1px rgba(0,0,0,.35),0 14px 30px -12px rgba(0,0,0,.55),0 40px 80px -40px rgba(60,40,180,.45)}
+.way{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 6px -2px rgba(0,0,0,.4),0 24px 50px -20px rgba(0,0,0,.6),0 60px 120px -50px rgba(70,50,200,.55)}
+.ins article:hover,.step:hover,.way:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 4px 10px -2px rgba(0,0,0,.4),0 30px 60px -20px rgba(0,0,0,.65),0 70px 130px -50px rgba(100,80,255,.6)}
+.ins article,.step,.way{transition-property:opacity,transform,filter,border-color,box-shadow}
+.vframe{box-shadow:0 2px 6px rgba(0,0,0,.4),0 30px 60px -20px rgba(0,0,0,.7),0 80px 160px -40px rgba(80,60,220,.55)}
+.btn.pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.08),0 2px 4px rgba(120,80,0,.25),0 12px 30px -8px rgba(255,201,77,.55),0 30px 70px -20px rgba(255,180,60,.45)}
+.btn.pri:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.08),0 4px 8px rgba(120,80,0,.25),0 18px 40px -8px rgba(255,201,77,.7),0 40px 90px -20px rgba(255,180,60,.55)}
+.btn.sec,.btn.sm{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 24px -12px rgba(0,0,0,.6)}
+.hero h1{filter:drop-shadow(0 12px 40px rgba(124,108,255,.22))}
+
+/* header: glowing hairline once scrolled */
+.top::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(124,108,255,.7),rgba(92,200,255,.6),transparent);opacity:0;transition:opacity .5s}
+.top.s::after{opacity:1}
+.logo img{transition:transform .6s cubic-bezier(.34,1.56,.64,1),filter .4s}
+.logo:hover img{transform:rotate(-8deg) scale(1.08);filter:drop-shadow(0 6px 16px rgba(124,108,255,.7))}
+
+/* section dividers: a line of light that opens as you arrive */
+.sec{position:relative}
+.sec:not(.tight)::before{content:"";position:absolute;top:0;left:50%;width:min(880px,80%);height:1px;transform:translateX(-50%) scaleX(0);background:linear-gradient(90deg,transparent,rgba(169,159,255,.45),rgba(92,200,255,.35),transparent);transition:transform 1.6s var(--ease)}
+.sec.seen::before{transform:translateX(-50%) scaleX(1)}
+#engine.sec::before{display:none}
+
+/* video: light sweep on hover */
+.vplay::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.13) 50%,transparent 62%);transform:translateX(-110%);transition:transform 1.3s var(--ease);pointer-events:none}
+.vframe:hover .vplay::after{transform:translateX(110%)}
+.vplay .pb{transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .3s}
+.chapters button{transition:all .35s var(--ease)}
+.chapters button:hover{transform:translateY(-2px)}
+.chapters button.on{box-shadow:0 0 0 1px rgba(124,108,255,.5),0 10px 30px -8px rgba(124,108,255,.6)}
+
+/* explorer: slowly breathing light inside the panel */
+.xpane{background:radial-gradient(520px 240px at var(--ax) 0%,rgba(124,108,255,.2),transparent 70%),radial-gradient(400px 200px at calc(100% - var(--ax)) 100%,rgba(92,200,255,.08),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));animation:axm 14s ease-in-out infinite alternate}
+@keyframes axm{to{--ax:15%}}
+.xl button[aria-selected=true]{box-shadow:0 10px 30px -12px rgba(124,108,255,.65),inset 0 1px 0 rgba(255,255,255,.06)}
+.xl button[aria-selected=true] i{box-shadow:0 6px 16px -4px rgba(124,108,255,.8)}
+
+/* mentor card: a slow halo */
+.way.mentor{animation:halo 6s ease-in-out infinite}
+@keyframes halo{0%,100%{border-color:rgba(124,108,255,.35)}50%{border-color:rgba(169,159,255,.75)}}
+
+/* steps: circles pulse in sequence */
+.steps.in .step::before{animation:sring 3s ease-out 1.8s infinite}
+.steps.in .step:nth-child(2)::before{animation-delay:2.3s}.steps.in .step:nth-child(3)::before{animation-delay:2.8s}
+@keyframes sring{0%{box-shadow:0 0 0 6px var(--bg),0 0 0 6px rgba(124,108,255,.5)}60%,100%{box-shadow:0 0 0 6px var(--bg),0 0 0 20px rgba(124,108,255,0)}}
+
+/* wall: a beam of light passes over the screens */
+.wall::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(169,159,255,.10),transparent);transform:skewX(-16deg);animation:wallbeam 9s ease-in-out 1s infinite;pointer-events:none}
+@keyframes wallbeam{0%,40%{left:-40%}100%{left:120%}}
+
+/* faq: open item glows */
+details{transition:background .5s}
+details[open]{background:linear-gradient(270deg,rgba(124,108,255,.07),transparent 70%)}
+
+/* book: rotating light border */
+.book{background:radial-gradient(800px 400px at 80% 0%,rgba(124,108,255,.18),transparent 60%) padding-box,linear-gradient(var(--bg2),var(--bg2)) padding-box,conic-gradient(from var(--a),rgba(169,159,255,.65),rgba(92,200,255,.25) 25%,rgba(255,255,255,.06) 50%,rgba(255,201,77,.3) 75%,rgba(169,159,255,.65)) border-box;border-color:transparent;animation:spin 16s linear infinite;box-shadow:0 40px 100px -40px rgba(80,60,220,.55),0 20px 40px -20px rgba(0,0,0,.6)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.send.busy{pointer-events:none;opacity:.85}
+.send.busy::before{content:"";width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(23,18,58,.25);border-top-color:#17123a;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.sent-ok{text-align:center;padding:36px 20px;animation:rise .7s var(--ease) both}
+.sent-ok h3{font-size:26px;font-weight:800;margin-top:18px}
+.sent-ok p{color:var(--t2);margin-top:8px}
+.tick{display:inline-grid;place-items:center}
+.sent-ok .tick svg{width:78px;height:78px;filter:drop-shadow(0 10px 30px rgba(52,211,153,.5))}
+.tick circle{fill:rgba(52,211,153,.12);stroke:#34D399;stroke-width:2.5;stroke-dasharray:151;stroke-dashoffset:151;animation:draw .9s var(--ease) .1s forwards}
+.tick path{fill:none;stroke:#34D399;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s var(--ease) .7s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.wa-mini{display:inline-block;margin-top:18px;color:#5EE29A;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.ast .done .tick svg{width:30px;height:30px;margin-bottom:6px}
+.ast .done.pending{background:rgba(255,255,255,.04);border-color:var(--line2);position:relative;overflow:hidden}
+.ast .done.pending::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent);animation:shim 1.2s linear infinite}
+@keyframes shim{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.ast .done.wa{background:linear-gradient(180deg,rgba(255,201,77,.1),rgba(255,201,77,.03));border-color:rgba(255,201,77,.35)}
+
+/* assistant: springier, deeper */
+.ast{transition:transform .6s cubic-bezier(.34,1.4,.64,1),opacity .35s var(--ease)!important;box-shadow:0 60px 140px -20px rgba(0,0,0,.9),0 30px 80px -30px rgba(80,60,220,.55),0 0 0 1px rgba(255,255,255,.03) inset}
+.msg{animation:msgin .55s var(--ease) both}
+@keyframes msgin{from{opacity:0;transform:translateY(12px) scale(.97);filter:blur(6px)}}
+.msg.bot{box-shadow:0 10px 24px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05)}
+.msg.typing i{box-shadow:0 0 10px rgba(169,159,255,.8)}
+.sugg button{box-shadow:0 10px 24px -16px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+.sugg button:hover{box-shadow:0 16px 30px -14px rgba(124,108,255,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+.sugg button{animation:rise .6s var(--ease) both}
+.sugg button:nth-child(2){animation-delay:.07s}.sugg button:nth-child(3){animation-delay:.14s}.sugg button:nth-child(4){animation-delay:.21s}
+
+@media (prefers-reduced-motion:reduce){.stars{display:none}.sec:not(.tight)::before{transform:translateX(-50%)}}
+
 </style>
 </head>
 <body>
@@ -750,6 +842,7 @@ html,body{overflow-x:clip}
         </ul>
       </div>
       <form id="form" class="rv" novalidate>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
         <div class="two">
           <div><label class="l" for="f-name">שם</label><input type="text" id="f-name" name="name" autocomplete="name" placeholder="שם ההורה או התלמיד"></div>
           <div><label class="l" for="f-phone">טלפון</label><input type="tel" id="f-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="050-0000000"></div>
@@ -768,7 +861,7 @@ html,body{overflow-x:clip}
         </div></fieldset>
         <p class="err" id="err" role="alert"></p>
         <button class="btn pri send" type="submit">קבעו לי שיחת אפיון</button>
-        <p class="fine" id="formFine">נפתח וואטסאפ עם ההודעה מוכנה, ואתם מחליטים אם לשלוח.</p>
+        <p class="fine" id="formFine">הפרטים מגיעים ישירות לצוות MathUp, ונחזור אליכם בהקדם.</p>
       </form>
     </div>
   </div>
@@ -809,7 +902,7 @@ window.MATHUP = {
   WA: "972538535555",                          // WhatsApp for leads, international format, no "+"
   APP_URL: "https://mathup.co.il/onboarding",  // where the free week starts
   APP_PRICE: "",                               // e.g. "ואז 49 ₪ לחודש · ביטול בכל עת". Empty = generic line.
-  LEAD_EMAIL: "",                              // email that receives leads (form + assistant). Empty = WhatsApp only.
+  LEAD_URL: "/api/lead",                       // leads go to the server, which emails the team (address is a Cloudflare secret)
   ASSISTANT_URL: "/api/assistant"              // AI endpoint. If it is not reachable, the assistant runs in built-in mode.
 };
 /* ================================= */
@@ -896,12 +989,15 @@ showF(0);
 new IntersectionObserver(es => es.forEach(e => { clearInterval(autoT); if (e.isIntersecting && auto) { showF(fx); autoT = setInterval(() => auto && showF((fx + 1) % F.length), 6500); } }), {threshold: .35}).observe(pane);
 pane.addEventListener('pointerenter', () => { auto = false; xl.classList.remove('auto'); });
 
-/* lead delivery */
-const sendLeadEmail = (data) => {
-  if (!C.LEAD_EMAIL) return Promise.resolve(false);
-  return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(C.LEAD_EMAIL), {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(Object.assign({_subject: 'פנייה חדשה מאתר MathUp', _template: 'table', _captcha: 'false'}, data))}).then(r => r.ok).catch(() => false);
+/* lead delivery: server sends it to the team's email */
+const postLead = async (payload) => {
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const r = await fetch(C.LEAD_URL || '/api/lead', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload), signal: ctl.signal});
+    clearTimeout(to); const j = await r.json().catch(() => ({})); return !!(r.ok && j.ok);
+  } catch (e) { clearTimeout(to); return false; }
 };
-if (C.LEAD_EMAIL) $('#formFine').textContent = 'הפרטים נשלחים אלינו, ונפתח גם וואטסאפ עם ההודעה מוכנה.';
+window.__postLead = postLead;
 
 /* form */
 $$('[data-track]').forEach(b => b.addEventListener('click', () => { const el = document.getElementById(b.dataset.track); if (el) el.checked = true; }));
@@ -911,10 +1007,16 @@ $('#form').addEventListener('submit', e => {
   if (!name) { err.textContent = 'כתבו שם, כדי שנדע למי לחזור.'; $('#f-name').focus(); return; }
   if (digits.length < 9 || digits.length > 13) { err.textContent = 'מספר הטלפון לא נראה תקין. בדקו ונסו שוב.'; $('#f-phone').focus(); return; }
   err.textContent = '';
-  const lead = {'שם': name, 'טלפון': f.get('phone'), 'מי פונה': f.get('who'), 'מתעניינים ב': f.get('track'), 'יחידות': f.get('units') || 'לא צוין', 'מקור': 'טופס באתר'};
-  sendLeadEmail(lead);
+  const fields = {'שם': name, 'טלפון': f.get('phone'), 'מי פונה': f.get('who'), 'מתעניינים ב': f.get('track'), 'יחידות': f.get('units') || 'לא צוין'};
   const msg = `היי MathUp! אשמח לקבוע שיחת אפיון חינם 🙂\nשם: ${name} (${f.get('who')})\nטלפון: ${f.get('phone')}\nמתעניינים ב: ${f.get('track')}` + (f.get('units') ? `\nיחידות: ${f.get('units')}` : '');
-  const w = window.open(wa(msg), '_blank'); if (w) w.opener = null; else location.href = wa(msg);
+  const btnS = e.target.querySelector('.send'); btnS.disabled = true; btnS.classList.add('busy');
+  postLead({source: 'טופס באתר', fields, hp: f.get('website') || ''}).then(ok => {
+    btnS.disabled = false; btnS.classList.remove('busy');
+    if (!ok) { const w = window.open(wa(msg), '_blank'); if (w) w.opener = null; else location.href = wa(msg); return; }
+    const box = document.createElement('div'); box.className = 'sent-ok'; box.setAttribute('role', 'status');
+    box.innerHTML = `<div class="tick"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></div><h3>קיבלנו, ${esc(name)}.</h3><p>הפרטים כבר אצל הצוות. נחזור אליכם בהקדם לתאם את שיחת האפיון.</p><a class="wa-mini" href="${wa(msg)}" target="_blank" rel="noopener">רוצים לזרז? כתבו לנו בוואטסאפ</a>`;
+    e.target.replaceWith(box);
+  });
 });
 
 /* ===================== assistant ===================== */
@@ -966,15 +1068,20 @@ $('#form').addEventListener('submit', e => {
     if (flow === 'track') { lead.track = t.trim().slice(0, 60); flow = null; finish(); return null; }
     return null;
   };
+  const LBL = {name: 'שם', phone: 'טלפון', role: 'מי פונה', grade: 'כיתה', units: 'יחידות', need: 'הקושי', timing: 'מתי הבגרות', track: 'מתעניינים ב', callTime: 'מתי נוח לחזור', about: 'פרטים'};
   const finish = (summary) => {
     if (sent) return; sent = true; chips([]);
-    const about = lead.about || [lead.role, lead.units && (/\d/.test(lead.units) ? lead.units.replace(/\D/g, '') + ' יחידות' : lead.units)].filter(Boolean).join(', ');
-    const data = {'שם': lead.name || '', 'טלפון': lead.phone || '', 'פרטים': about, 'מתעניינים ב': lead.track || '', 'סיכום השיחה': summary || hist.filter(h => h.role === 'user').map(h => h.text).join(' | ').slice(0, 900), 'מקור': 'היועץ באתר'};
-    sendLeadEmail(data);
-    const msg = `היי MathUp! אשמח לקבוע שיחת אפיון חינם 🙂\nשם: ${data['שם']}\nטלפון: ${data['טלפון']}` + (data['פרטים'] ? `\n${data['פרטים']}` : '') + (data['מתעניינים ב'] ? `\nמתעניינים ב: ${data['מתעניינים ב']}` : '');
-    const d = document.createElement('div'); d.className = 'done';
-    d.innerHTML = `<b>${C.LEAD_EMAIL ? 'הפרטים נשלחו לצוות ✓' : 'כמעט סיימנו ✓'}</b><br>${C.LEAD_EMAIL ? 'נחזור אליכם בהקדם לתאם את השיחה. רוצים לזרז? שלחו לנו גם בוואטסאפ.' : 'לחצו כדי לשלוח לנו את הפרטים בוואטסאפ, ונחזור אליכם לתאם את השיחה.'}<br><a href="${wa(msg)}" target="_blank" rel="noopener">שליחה בוואטסאפ</a>`;
+    const fields = {}; Object.keys(LBL).forEach(k => { if (lead[k]) fields[LBL[k]] = String(lead[k]); });
+    const msg = `היי MathUp! אשמח לקבוע שיחת אפיון חינם 🙂\nשם: ${lead.name || ''}\nטלפון: ${lead.phone || ''}` + (lead.need ? `\n${lead.need}` : '');
+    const d = document.createElement('div'); d.className = 'done pending'; d.innerHTML = '<b>שולחים לצוות…</b>';
     log.appendChild(d); log.scrollTop = log.scrollHeight;
+    postLead({source: 'היועץ באתר', fields, summary: summary || '', transcript: hist.slice(-24)}).then(ok => {
+      d.classList.remove('pending'); d.classList.add(ok ? 'ok' : 'wa');
+      d.innerHTML = ok
+        ? `<span class="tick"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></span><b>הפרטים אצל הצוות</b><br>נחזור אליכם בהקדם לתאם את השיחה.<br><a href="${wa(msg)}" target="_blank" rel="noopener">רוצים לזרז? וואטסאפ</a>`
+        : `<b>כמעט סיימנו</b><br>לחצו כדי לשלוח לנו את הפרטים בוואטסאפ, ונחזור אליכם לתאם.<br><a href="${wa(msg)}" target="_blank" rel="noopener">שליחה בוואטסאפ</a>`;
+      log.scrollTop = log.scrollHeight;
+    });
   };
   const askRemote = async () => {
     const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 20000);
@@ -1095,6 +1202,40 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), {threshold: .35});
 $$('.steps').forEach(s => io.observe(s));
 $$('.opt3 .p strong.num').forEach(s => { const n = parseInt(s.textContent, 10); if (n) { s.dataset.count = n; s.textContent = '0'; io.observe(s); } });
+
+
+/* sections: divider light opens on arrival */
+const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); so.unobserve(e.target); } }), {threshold: .08});
+$$('.sec').forEach(x => so.observe(x));
+
+/* starfield: slow, sparse, twinkling */
+(() => {
+  const cv = document.createElement('canvas'); cv.className = 'stars'; cv.setAttribute('aria-hidden', 'true'); document.body.prepend(cv);
+  const ctx = cv.getContext('2d'); if (!ctx) return;
+  const dpr = Math.min(2, devicePixelRatio || 1), mob = innerWidth < 700, N = mob ? 34 : 80;
+  const COL = ['185,174,255', '134,214,255', '255,227,160', '255,255,255'];
+  let W = 0, H = 0, run = true, last = 0, stars = [];
+  const size = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  for (let i = 0; i < N; i++) stars.push({x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.1 + .35, vy: -(Math.random() * .12 + .02), vx: (Math.random() - .5) * .05, t: Math.random() * 6.28, ts: Math.random() * .03 + .008, c: COL[Math.random() < .55 ? 0 : Math.random() < .5 ? 1 : Math.random() < .5 ? 2 : 3], d: Math.random() * .6 + .2});
+  const frame = now => {
+    if (!run) return; requestAnimationFrame(frame);
+    if (now - last < 33) return; last = now;
+    ctx.clearRect(0, 0, W, H);
+    const sy = scrollY;
+    for (const s of stars) {
+      s.y += s.vy; s.x += s.vx; s.t += s.ts;
+      if (s.y < -10) { s.y = H + 10; s.x = Math.random() * W; }
+      if (s.x < -10) s.x = W + 10; else if (s.x > W + 10) s.x = -10;
+      const y = ((s.y - sy * s.d * .08) % (H + 20) + H + 20) % (H + 20) - 10;
+      const a = .18 + .55 * (.5 + .5 * Math.sin(s.t));
+      ctx.beginPath(); ctx.arc(s.x, y, s.r, 0, 6.283); ctx.fillStyle = `rgba(${s.c},${a.toFixed(3)})`; ctx.fill();
+      if (s.r > 1.2 && a > .6) { ctx.beginPath(); ctx.arc(s.x, y, s.r * 3.2, 0, 6.283); ctx.fillStyle = `rgba(${s.c},${(a * .12).toFixed(3)})`; ctx.fill(); }
+    }
+  };
+  requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', () => { const v = !document.hidden; if (v && !run) { run = true; requestAnimationFrame(frame); } else run = v; });
+})();
 
 /* book ambient orb */
 const book = $('.book'); if (book) { const o = document.createElement('i'); o.className = 'orb'; o.setAttribute('aria-hidden', 'true'); book.prepend(o); }
