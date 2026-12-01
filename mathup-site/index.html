@@ -717,6 +717,101 @@ html.lenis,html.lenis body{height:auto}
 @media (hover:none),(pointer:coarse){.cur,.dot{display:none}}
 @media (prefers-reduced-motion:reduce){.h2.rv{transform:none}.curtain,.curve,.cur,.dot{display:none!important}#mentor-video .vframe.rv{clip-path:none}.h2{transform:none}.ebul.scrub>div.in:not(.lit){opacity:1;filter:none}}
 
+/* ===================== WHY US + PLANS ===================== */
+/* comparison */
+.cmp{position:relative;margin:56px auto 0;max-width:1000px;border-radius:28px;padding:10px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 40px 100px -50px rgba(60,40,180,.6)}
+.cmp::before{content:"";position:absolute;top:10px;bottom:10px;left:10px;width:calc((100% - 20px) * .38);border-radius:20px;pointer-events:none;
+  background:radial-gradient(120% 60% at 50% 0%,rgba(124,108,255,.28),transparent 70%),linear-gradient(180deg,rgba(124,108,255,.16),rgba(92,200,255,.06));
+  box-shadow:0 0 0 1px rgba(169,159,255,.35),0 20px 60px -20px rgba(124,108,255,.6)}
+.cmp>*{position:relative}
+.chead,.crow{display:grid;grid-template-columns:.86fr 1fr 1.16fr;align-items:center;gap:0}
+.chead{padding:18px 0 14px;font-size:15px;font-weight:700}
+.chead .cv{padding:0 22px}
+.chead .no{color:var(--t3)}
+.chead .yes b{font-size:20px;font-weight:800;background:linear-gradient(90deg,#fff,#C9C1FF 60%,#86D6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.crow{border-top:1px solid var(--line);padding:16px 0;transition-delay:calc(var(--i,0) * 90ms)!important}
+.ck{padding:0 22px;font-weight:700;font-size:16px}
+.cv{display:flex;align-items:flex-start;gap:10px;padding:0 22px;font-size:15.5px;line-height:1.5}
+.cv i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
+.cv svg{width:14px;height:14px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cv.no{color:var(--t3)}
+.cv.no i{background:rgba(255,255,255,.05)}.cv.no svg{stroke:#6E6D8E}
+.cv.yes{color:var(--t1);font-weight:500}
+.cv.yes i{background:rgba(52,211,153,.16);box-shadow:0 0 0 1px rgba(52,211,153,.35)}
+.cv.yes svg{stroke:#34D399}
+.crow.in .cv.yes i{animation:chk .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i,0) * 90ms + .35s)}
+.crow.in .cv.yes svg path{stroke-dasharray:16;stroke-dashoffset:16;animation:draw .5s var(--ease) forwards;animation-delay:calc(var(--i,0) * 90ms + .5s)}
+@keyframes chk{from{transform:scale(0) rotate(-40deg)}}
+
+/* plans */
+.plans-head{margin-top:120px}
+.plans{display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:22px;margin-top:54px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;border-radius:28px;padding:34px 30px 30px;border:1px solid var(--line2);
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 6px -2px rgba(0,0,0,.4),0 30px 60px -30px rgba(0,0,0,.7);
+  transition:opacity .9s var(--ease),transform .6s var(--ease),filter .9s var(--ease),box-shadow .5s,border-color .4s}
+.plan.rv.in:hover{transform:translateY(-8px);border-color:rgba(169,159,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 40px 80px -30px rgba(80,60,220,.65)}
+.ptag{font-size:14px;font-weight:600;color:var(--cy)}
+.plan h3{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.01em}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:22px;direction:ltr;justify-content:flex-end}
+.price strong{font-size:62px;line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 30%,#C9C1FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.price .free{background:linear-gradient(180deg,#8FF0C6,#34D399);-webkit-background-clip:text;background-clip:text}
+.price .shk{font-size:26px;font-weight:700;color:var(--t1)}
+.price .mo{font-size:15px;color:var(--t3);order:-1;direction:rtl}
+.per{margin-top:10px;font-size:15px;color:var(--t2);min-height:24px}
+.per b{color:var(--gold);font-weight:700}
+.pf{list-style:none;margin:24px 0 28px;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:13px;font-size:15.5px}
+.pf li{display:flex;gap:11px;line-height:1.5}
+.pf i{flex:none;width:21px;height:21px;margin-top:2px;border-radius:50%;display:grid;place-items:center;background:rgba(52,211,153,.14)}
+.pf svg{width:13px;height:13px;fill:none;stroke:#34D399;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pact{margin-top:auto;display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:center}
+.pact .btn{width:100%}
+.plink{font-size:14.5px;color:var(--t2);text-decoration:underline;text-underline-offset:4px;transition:color .25s}
+.plink:hover{color:var(--t1)}
+.pfine{font-size:13.5px;color:var(--t3)}
+
+/* featured plan */
+.plan.feat{border:1.5px solid transparent;padding-top:44px;
+  background:radial-gradient(130% 55% at 50% 0%,rgba(124,108,255,.32),transparent 65%) padding-box,linear-gradient(180deg,#17163C,#0E0D2A) padding-box,
+    conic-gradient(from var(--a),rgba(255,201,77,.9),rgba(169,159,255,.55) 25%,rgba(92,200,255,.35) 50%,rgba(169,159,255,.55) 75%,rgba(255,201,77,.9)) border-box;
+  animation:spin 7s linear infinite;
+  box-shadow:0 0 0 1px rgba(255,201,77,.08),0 40px 90px -30px rgba(124,108,255,.75),0 0 80px -20px rgba(255,201,77,.25)}
+.plan.feat.rv.in{transform:translateY(-14px)}
+.plan.feat.rv.in:hover{transform:translateY(-22px)}
+.plan.feat::after{content:"";position:absolute;inset:-30px -20px auto;height:140px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,201,77,.22),transparent);filter:blur(20px);z-index:-1;pointer-events:none}
+.ribbon{position:absolute;top:-15px;left:50%;transform:translateX(-50%);padding:7px 18px;border-radius:99px;font-size:13.5px;font-weight:800;color:#1B1440;white-space:nowrap;
+  background:linear-gradient(100deg,#FFC94D,#FFE3A0 45%,#FFC94D);background-size:220% auto;animation:sheen 3.5s linear infinite;box-shadow:0 8px 24px -6px rgba(255,201,77,.7),inset 0 1px 0 rgba(255,255,255,.6)}
+
+/* reassurance strip */
+.assure{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:46px auto 0;max-width:1120px;padding:16px 28px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.025);font-size:15px;color:var(--t2)}
+.assure li{display:flex;align-items:center;gap:8px}
+.assure i{width:18px;height:18px;display:grid;place-items:center}
+.assure svg{width:16px;height:16px;fill:none;stroke:#34D399;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+@media (max-width:980px){
+  .plans{grid-template-columns:1fr;max-width:520px;margin-inline:auto;gap:30px}
+  .plan.feat{order:-1}
+  .plan.feat.rv.in,.plan.feat.rv.in:hover{transform:none}
+  .assure{border-radius:24px;flex-direction:column;align-items:flex-start;gap:12px}
+}
+@media (max-width:720px){
+  .cmp{padding:6px;border-radius:22px}
+  .cmp::before{display:none}
+  .chead{display:none}
+  .crow{grid-template-columns:1fr;gap:10px;padding:18px 14px}
+  .ck{padding:0;font-size:16.5px}
+  .cv{padding:12px 14px;border-radius:14px;font-size:15px}
+  .cv.no{background:rgba(255,255,255,.025)}
+  .cv.yes{background:linear-gradient(90deg,rgba(124,108,255,.18),rgba(92,200,255,.06));box-shadow:inset 0 0 0 1px rgba(169,159,255,.3)}
+  .cv span::before{display:block;font-size:12.5px;font-weight:700;letter-spacing:.01em;margin-bottom:2px}
+  .cv.no span::before{content:"שיעור פרטי רגיל";color:#6E6D8E}
+  .cv.yes span::before{content:"MathUp";color:#A99FFF}
+  .plans-head{margin-top:90px}
+  .price strong{font-size:54px}
+  .plan{padding:30px 22px 24px}.plan.feat{padding-top:40px}
+}
+@media (prefers-reduced-motion:reduce){.plan.feat,.ribbon{animation:none}.crow.in .cv.yes i,.crow.in .cv.yes svg path{animation:none;stroke-dashoffset:0}}
+
 </style>
 </head>
 <body>
@@ -829,40 +924,58 @@ html.lenis,html.lenis body{height:auto}
 <section class="sec" id="ways">
   <div class="wrap">
     <div class="center">
-      <p class="eye rv">שתי דרכים להתקדם</p>
-      <h2 class="h2 rv">כמה ליווי התלמיד צריך?</h2>
-      <p class="lede rv">אותה מערכת בשתי הדרכים. ההבדל הוא אם יש לצד התלמיד גם מורה קבוע.</p>
+      <p class="eye rv">למה דרכנו</p>
+      <h2 class="h2 rv">ליווי שלא נגמר כשהשיעור נגמר.</h2>
+      <p class="lede rv">שיעור פרטי רגיל נותן שעה בשבוע. ב-MathUp המערכת והמורה עובדים יחד כל השבוע, ורואים בדיוק מה התלמיד צריך.</p>
     </div>
-    <div class="ways">
-      <article class="way rv" id="w-app">
-        <span class="who">לתלמיד שלומד עצמאית</span>
+
+    <div class="cmp rv" role="table" aria-label="השוואה בין שיעור פרטי רגיל ל-MathUp">
+      <div class="chead" role="row"><div></div><div class="cv no">שיעור פרטי רגיל</div><div class="cv yes"><b>MathUp</b></div></div>
+      <div class="crow rv" style="--i:0"><div class="ck">מה קורה בין השיעורים</div><div class="cv no"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg></i><span>התלמיד לבד מול הדף</span></div><div class="cv yes"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i><span>מקס זמין בכל שעה, ומענה בוואטסאפ</span></div></div><div class="crow rv" style="--i:1"><div class="ck">המורה יודע מה תורגל השבוע</div><div class="cv no"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg></i><span>רק ממה שהתלמיד מספר</span></div><div class="cv yes"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i><span>רואה כל תשובה ואיפה בדיוק נתקע</span></div></div><div class="crow rv" style="--i:2"><div class="ck">איתור הפער</div><div class="cv no"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg></i><span>לפי תחושה, בתוך השיעור</span></div><div class="cv yes"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i><span>אבחון עד השורש, גם בנושאים קודמים</span></div></div><div class="crow rv" style="--i:3"><div class="ck">תרגול</div><div class="cv no"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg></i><span>דפי עבודה כלליים</span></div><div class="cv yes"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i><span>מסלול אישי בחמש רמות, מתכונות ובגרויות אמיתיות</span></div></div><div class="crow rv" style="--i:4"><div class="ck">תוכנית עד הבגרות</div><div class="cv no"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg></i><span>לרוב אין</span></div><div class="cv yes"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i><span>תוכנית אישית שמתעדכנת כל יום</span></div></div>
+    </div>
+
+    <div class="center plans-head">
+      <p class="eye rv">המסלולים</p>
+      <h2 class="h2 rv">בוחרים כמה ליווי התלמיד צריך.</h2>
+      <p class="lede rv">אותה מערכת בכל המסלולים. ההבדל הוא כמה מורה יש לצד התלמיד.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan rv" id="w-app">
+        <p class="ptag">לתלמיד שלומד עצמאית</p>
         <h3>האפליקציה</h3>
-        <p class="d">כל הכלים של MathUp, בקצב של התלמיד, מכל מכשיר.</p>
-        <div class="opts2"><div class="opt3"><span><b>שבוע ראשון</b><small id="appPrice">ואז מחליטים אם להמשיך</small></span><span class="p"><span class="free">חינם</span></span></div></div>
-        <ul>
-          <li>מסלול למידה מלא לפי השאלון, בחמש רמות</li>
-          <li>מקס, המורה הפרטי מבוסס AI</li>
-          <li>בוחן מושגים ומחולל מתכונות</li>
-          <li>אבחון שורש ומסלולי תיקון אישיים</li>
-        </ul>
-        <div class="act"><a class="btn sec" href="https://mathup.co.il" target="_blank" rel="noopener">לבקר באפליקציה ולהתרשם ↗</a><a class="btn sec" id="appGo" href="https://mathup.co.il/onboarding" target="_blank" rel="noopener">מתחילים שבוע חינם</a><p class="fine">ביטול בכל עת, בלי דמי ביטול</p></div>
+        <div class="price"><strong class="free">חינם</strong></div>
+        <p class="per" id="appPrice">שבוע ראשון, ואז מחליטים אם להמשיך</p>
+        <ul class="pf"><li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>מסלול למידה מלא לפי השאלון, בחמש רמות</li><li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>מקס, המורה הפרטי מבוסס AI, בכל שעה</li><li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>בוחן מושגים, מחולל מתכונות ובגרויות קודמות</li><li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>אבחון שורש ומסלולי תיקון אישיים</li></ul>
+        <div class="pact"><a class="btn sec" id="appGo" href="https://mathup.co.il/onboarding" target="_blank" rel="noopener">מתחילים שבוע חינם</a><a class="plink" href="https://mathup.co.il" target="_blank" rel="noopener">או להיכנס ולהתרשם מהאפליקציה ↗</a></div>
       </article>
-      <article class="way mentor rv" id="w-mentor">
-        <span class="who">לתלמיד שצריך מישהו לצידו</span>
-        <h3>האפליקציה + מורה מלווה</h3>
-        <p class="d">מורה קבוע בזום שעובד מתוך המערכת: רואה מה התלמיד תרגל ואיפה נתקע, ומכין כל שיעור לפי זה.</p>
-        <div class="opts2">
-          <div class="opt3"><span><b>קבוצה של עד 3 תלמידים</b><small>8 שיעורים בחודש · כ-66 ₪ לשיעור</small></span><span class="p"><strong class="num">529</strong> <span>₪ לחודש</span></span></div>
-          <div class="opt3"><span><b>אחד על אחד</b><small>8 שיעורים בחודש · כ-116 ₪ לשיעור</small></span><span class="p"><strong class="num">929</strong> <span>₪ לחודש</span></span></div>
-        </div>
-        <ul>
-          <li>כל האפליקציה כלולה</li>
-          <li>מענה בוואטסאפ בין השיעורים</li>
-          <li>מתחילים בשיחת אפיון, ורק אז מחליטים</li>
-        </ul>
-        <div class="act"><a class="btn pri" href="#book">לשיחת אפיון חינם</a><p class="fine">לא בטוחים מה מתאים? בשיחה נגיד בכנות, גם אם האפליקציה לבד מספיקה.</p></div>
+
+      <article class="plan feat rv" id="w-mentor">
+        <span class="ribbon">הכי משתלם</span>
+        <p class="ptag">מסגרת קטנה עם מורה קבוע</p>
+        <h3>קבוצה של עד 3</h3>
+        <div class="price"><strong class="num">529</strong><span class="shk">₪</span><span class="mo">לחודש</span></div>
+        <p class="per"><b>כ-66 ₪ לשיעור</b> · 8 שיעורי זום בחודש</p>
+        <ul class="pf"><li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>כל האפליקציה כלולה</li><li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>מורה קבוע שמכין כל שיעור לפי הנתונים של התלמיד</li><li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>קבוצה קטנה, כך שכל תלמיד מקבל תשומת לב</li><li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>מענה בוואטסאפ בין השיעורים</li></ul>
+        <div class="pact"><a class="btn pri" href="#book">לשיחת אפיון חינם</a><p class="pfine">20 דקות בזום, בלי התחייבות</p></div>
+      </article>
+
+      <article class="plan rv" id="w-one">
+        <p class="ptag">לתשומת לב מלאה</p>
+        <h3>אחד על אחד</h3>
+        <div class="price"><strong class="num">929</strong><span class="shk">₪</span><span class="mo">לחודש</span></div>
+        <p class="per"><b>כ-116 ₪ לשיעור</b> · 8 שיעורי זום בחודש</p>
+        <ul class="pf"><li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>כל האפליקציה כלולה</li><li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>כל השיעור סביב התלמיד, בקצב שלו</li><li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>מתאים לפערים גדולים או לבגרות קרובה</li><li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>מענה בוואטסאפ בין השיעורים</li></ul>
+        <div class="pact"><a class="btn sec" href="#book">לשיחת אפיון חינם</a><p class="pfine">נמליץ בכנות, גם אם מסלול אחר מתאים יותר</p></div>
       </article>
     </div>
+
+    <ul class="assure rv">
+      <li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>מתחילים בשיחת אפיון חינם</li>
+      <li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>בלי התחייבות לפני שמחליטים</li>
+      <li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>שבוע ראשון חינם באפליקציה</li>
+      <li><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg></i>המלצה כנה, גם כשהאפליקציה מספיקה</li>
+    </ul>
   </div>
 </section>
 
@@ -1268,7 +1381,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   } else el.classList.add('in');
 }), {threshold: .35});
 $$('.steps').forEach(s => io.observe(s));
-$$('.opt3 .p strong.num').forEach(s => { const n = parseInt(s.textContent, 10); if (n) { s.dataset.count = n; s.textContent = '0'; io.observe(s); } });
+$$('strong.num').forEach(s => { const n = parseInt(s.textContent, 10); if (n) { s.dataset.count = n; s.textContent = '0'; io.observe(s); } });
 
 
 /* sections: divider light opens on arrival */
@@ -1322,7 +1435,7 @@ addEventListener('pointermove', raf(e => {
 document.addEventListener('pointerleave', () => cg.classList.remove('on'));
 
 /* spotlight cards */
-$$('.ins article, .way, .xpane, .book, .step').forEach(el => {
+$$('.ins article, .plan, .xpane, .book, .step').forEach(el => {
   if (!el.classList.contains('step')) el.classList.add('spot');
   el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
 });
